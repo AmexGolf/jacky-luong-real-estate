@@ -2,15 +2,7 @@
 
 import { useEffect, useRef, useCallback } from "react";
 
-interface Property {
-  id: string;
-  price: string;
-  location: string;
-  statusLabel: string;
-  status: string;
-  lat: number;
-  lng: number;
-}
+import type { Property } from "@/types/property";
 
 interface Props {
   properties: Property[];
@@ -176,7 +168,7 @@ export default function PropertyMapClient({ properties, activeId, onMarkerClick 
       });
       if (activeId) {
         const p = properties.find((x) => x.id === activeId);
-        if (p) {
+        if (p && p.lat && p.lng) {
           (mapRef.current as import("leaflet").Map).flyTo([p.lat, p.lng], 14, { duration: 0.8 });
         }
       }

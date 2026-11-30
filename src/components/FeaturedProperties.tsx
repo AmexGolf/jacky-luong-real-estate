@@ -4,7 +4,7 @@ import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { motion, useInView } from "framer-motion";
-import propertiesData from "@/data/properties.json";
+import type { Property } from "@/types/property";
 
 const PropertyMapClient = dynamic(() => import("./PropertyMapClient"), { ssr: false });
 
@@ -16,7 +16,7 @@ const STATUS_STYLES: Record<string, { bg: string; color: string }> = {
   "pending":     { bg: "#6B7280", color: "#FFFFFF" },
 };
 
-export default function FeaturedProperties() {
+export default function FeaturedProperties({ properties: propertiesData }: { properties: Property[] }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [activeId, setActiveId] = useState<string | null>(null);
