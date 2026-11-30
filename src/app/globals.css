@@ -94,6 +94,39 @@ main {
   border-width: 0;
 }
 
+/* ─── Leaflet map — luxury grayscale with warm stone tone ───── */
+.leaflet-tile-pane {
+  filter: grayscale(100%) sepia(30%) brightness(115%) contrast(78%);
+}
+
+/* ─── Leaflet property popup ─────────────────────────────────── */
+.property-popup .leaflet-popup-content-wrapper {
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: 0 8px 32px rgba(44,40,37,0.18) !important;
+  border: 1px solid #E8E0D8 !important;
+  overflow: hidden;
+}
+.property-popup .leaflet-popup-content {
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+.property-popup .leaflet-popup-tip-container {
+  display: none !important;
+}
+.property-popup .leaflet-popup-close-button {
+  color: #6B6560 !important;
+  font-size: 16px !important;
+  top: 4px !important;
+  right: 6px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+.property-popup .leaflet-popup-close-button:hover {
+  color: #2C2825 !important;
+  background: transparent !important;
+}
+
 /* ─── Scrollbar ──────────────────────────────────────────────── */
 ::-webkit-scrollbar        { width: 6px; }
 ::-webkit-scrollbar-track  { background: #F5F0EB; }

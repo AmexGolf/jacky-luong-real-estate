@@ -12,11 +12,11 @@ export async function POST() {
       hour: "numeric", minute: "2-digit", hour12: true,
     });
 
-    // Stage all data file changes
-    await execAsync("git add src/data/", { cwd });
+    // Stage all data file changes and uploaded images
+    await execAsync("git add src/data/ public/images/", { cwd });
 
     // Check if there's anything to commit
-    const { stdout: statusOut } = await execAsync("git status --porcelain src/data/", { cwd });
+    const { stdout: statusOut } = await execAsync("git status --porcelain src/data/ public/images/", { cwd });
 
     if (!statusOut.trim()) {
       return NextResponse.json({ ok: true, message: "Already up to date — no changes to publish." });

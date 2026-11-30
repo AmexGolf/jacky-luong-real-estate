@@ -6,7 +6,9 @@
     "status": "sold",
     "statusLabel": "Sold",
     "image": "/images/Property1.webp",
-    "imageAlt": "Sold home in San Francisco for $1,100,000"
+    "imageAlt": "Sold home in San Francisco for $1,100,000",
+    "lat": 37.7449,
+    "lng": -122.4194
   },
   {
     "id": "2",
@@ -15,7 +17,9 @@
     "status": "sold-over",
     "statusLabel": "Sold — $60K Over Asking",
     "image": "/images/property2.jpeg",
-    "imageAlt": "Sold home in Daly City for $940,000 — $60K over asking price"
+    "imageAlt": "Sold home in Daly City for $940,000 — $60K over asking price",
+    "lat": 37.6879,
+    "lng": -122.4702
   },
   {
     "id": "3",
@@ -24,24 +28,30 @@
     "status": "sold",
     "statusLabel": "Sold",
     "image": "/images/Property3.jpg",
-    "imageAlt": "Property in contract in San Francisco at $422,000"
+    "imageAlt": "Property in contract in San Francisco at $422,000",
+    "lat": 37.7849,
+    "lng": -122.4094
   },
   {
     "id": "fcrcjit",
     "price": "$939,000",
-    "location": "Hayes Valley, San Francisco ",
+    "location": "Hayes Valley, San Francisco",
     "status": "sold",
     "statusLabel": "Sold",
     "image": "/images/401.webp",
-    "imageAlt": ""
+    "imageAlt": "Sold home in Hayes Valley, San Francisco for $939,000",
+    "lat": 37.7757,
+    "lng": -122.4247
   },
   {
     "id": "thcut6j",
     "price": "$1,838,000",
-    "location": "Central Richmond, San Francisco ",
+    "location": "Central Richmond, San Francisco",
     "status": "sold",
     "statusLabel": "Sold",
     "image": "/images/HOme.jpeg",
-    "imageAlt": ""
+    "imageAlt": "Sold home in Central Richmond, San Francisco for $1,838,000",
+    "lat": 37.7794,
+    "lng": -122.4652
   }
 ]

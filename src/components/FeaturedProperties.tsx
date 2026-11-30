@@ -1,9 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { motion, useInView } from "framer-motion";
 import propertiesData from "@/data/properties.json";
+
+const PropertyMapClient = dynamic(() => import("./PropertyMapClient"), { ssr: false });
 
 const STATUS_STYLES: Record<string, { bg: string; color: string }> = {
   "sold":        { bg: "#2C2825", color: "#B8956A" },
@@ -13,11 +16,19 @@ const STATUS_STYLES: Record<string, { bg: string; color: string }> = {
   "pending":     { bg: "#6B7280", color: "#FFFFFF" },
 };
 
-const properties = propertiesData;
-
 export default function FeaturedProperties() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const handleMarkerClick = useCallback((id: string) => {
+    setActiveId(id);
+  }, []);
+
+  const handleCardClick = useCallback((id: string) => {
+    setActiveId((prev) => (prev === id ? null : id));
+  }, []);
 
   return (
     <section id="properties" aria-label="Featured properties" className="bg-[#FFFCF8] py-24 px-6">
@@ -58,68 +69,98 @@ export default function FeaturedProperties() {
           </motion.p>
         </div>
 
-        {/* ── Cards Grid ── */}
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {properties.map((property, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 32 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: 0.7,
-                delay: 0.1 + i * 0.14,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="group cursor-pointer"
-            >
-              <div className="bg-[#FAF7F3] border border-[#E8E0D8] overflow-hidden transition-all duration-400 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(44,40,37,0.12)]">
+        {/* ── Map ── */}
+        <motion.div
+          ref={ref}
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full h-[420px] md:h-[480px] border border-[#E8E0D8] overflow-hidden mb-10"
+          style={{ background: "#EDE8E2" }}
+        >
+          <PropertyMapClient
+            properties={propertiesData}
+            activeId={activeId}
+            onMarkerClick={handleMarkerClick}
+          />
+          {/* Map hint */}
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-[1000] pointer-events-none">
+            <span className="font-[family-name:var(--font-body)] text-[9px] tracking-[0.2em] uppercase bg-[#2C2825]/80 text-[#F5F0EB] px-3 py-1.5 backdrop-blur-sm">
+              Click a pin or card to explore
+            </span>
+          </div>
+        </motion.div>
 
-                {/* Property photo */}
-                <div className="relative overflow-hidden h-56 bg-[#EDE8E2]">
-                  <Image
-                    src={property.image}
-                    alt={property.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
-                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                    quality={80}
-                    style={{ borderRadius: 0 }}
-                  />
+        {/* ── Cards ── */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {propertiesData.map((property, i) => {
+            const isActive = activeId === property.id;
+            return (
+              <motion.div
+                key={property.id}
+                ref={(el) => { cardRefs.current[property.id] = el; }}
+                initial={{ opacity: 0, y: 32 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.7, delay: 0.1 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="group cursor-pointer"
+                onClick={() => handleCardClick(property.id)}
+              >
+                <div
+                  className="bg-[#FAF7F3] border overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(44,40,37,0.12)]"
+                  style={{
+                    borderColor: isActive ? "#B8956A" : "#E8E0D8",
+                    boxShadow: isActive ? "0 0 0 1px #B8956A, 0 8px 32px rgba(184,149,106,0.18)" : undefined,
+                  }}
+                >
+                  {/* Property photo */}
+                  <div className="relative overflow-hidden h-56 bg-[#EDE8E2]">
+                    <Image
+                      src={property.image}
+                      alt={property.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
+                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      quality={80}
+                      style={{ borderRadius: 0 }}
+                    />
+                    <span
+                      className="absolute top-4 left-4 z-10 font-[family-name:var(--font-body)] text-[9px] tracking-[0.18em] uppercase font-medium px-3 py-1.5"
+                      style={{
+                        background: (STATUS_STYLES[property.status] || STATUS_STYLES["sold"]).bg,
+                        color: (STATUS_STYLES[property.status] || STATUS_STYLES["sold"]).color,
+                      }}
+                    >
+                      {property.statusLabel}
+                    </span>
+                  </div>
 
-                  {/* Tag badge */}
-                  <span
-                    className="absolute top-4 left-4 z-10 font-[family-name:var(--font-body)] text-[9px] tracking-[0.18em] uppercase font-medium px-3 py-1.5"
-                    style={{
-                      background: (STATUS_STYLES[property.status] || STATUS_STYLES["sold"]).bg,
-                      color: (STATUS_STYLES[property.status] || STATUS_STYLES["sold"]).color,
-                    }}
-                  >
-                    {property.statusLabel}
-                  </span>
+                  {/* Card body */}
+                  <div className="px-5 pt-5 pb-0">
+                    <p className="font-[family-name:var(--font-heading)] text-2xl md:text-3xl font-normal text-[#2C2825] mb-1 leading-none">
+                      {property.price}
+                    </p>
+                    <p className="font-[family-name:var(--font-body)] text-[#6B6560] text-xs tracking-[0.12em] uppercase font-light mb-5">
+                      {property.location}
+                    </p>
+                    <div
+                      className="h-px -mx-5 transition-colors duration-300"
+                      style={{ background: isActive ? "#B8956A" : "rgba(184,149,106,0.4)" }}
+                    />
+                  </div>
+
+                  {/* Card footer */}
+                  <div className="px-5 py-4">
+                    <span
+                      className="font-[family-name:var(--font-body)] text-[10px] tracking-[0.2em] uppercase font-light transition-colors duration-300"
+                      style={{ color: isActive ? "#8B6F47" : "#B8956A" }}
+                    >
+                      {isActive ? "Pinned on map ↑" : "View on map →"}
+                    </span>
+                  </div>
                 </div>
-
-                {/* Card body */}
-                <div className="px-5 pt-5 pb-0">
-                  <p className="font-[family-name:var(--font-heading)] text-2xl md:text-3xl font-normal text-[#2C2825] mb-1 leading-none">
-                    {property.price}
-                  </p>
-                  <p className="font-[family-name:var(--font-body)] text-[#6B6560] text-xs tracking-[0.12em] uppercase font-light mb-5">
-                    {property.location}
-                  </p>
-
-                  {/* Gold bottom line */}
-                  <div className="h-px bg-[#B8956A]/40 -mx-5 transition-colors duration-300 group-hover:bg-[#B8956A]" />
-                </div>
-
-                {/* Card footer */}
-                <div className="px-5 py-4">
-                  <span className="font-[family-name:var(--font-body)] text-[10px] tracking-[0.2em] uppercase text-[#B8956A] font-light group-hover:text-[#8B6F47] transition-colors duration-300">
-                    View Details →
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* ── CTA ── */}
