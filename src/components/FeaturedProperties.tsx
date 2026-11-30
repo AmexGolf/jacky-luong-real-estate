@@ -16,11 +16,19 @@ const STATUS_STYLES: Record<string, { bg: string; color: string }> = {
   "pending":     { bg: "#6B7280", color: "#FFFFFF" },
 };
 
-export default function FeaturedProperties({ properties: propertiesData }: { properties: Property[] }) {
+function parsePrice(price: string) {
+  return parseInt(price.replace(/[$,]/g, ""), 10) || 0;
+}
+
+export default function FeaturedProperties({ properties: allProperties }: { properties: Property[] }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [activeId, setActiveId] = useState<string | null>(null);
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const featured = [...allProperties]
+    .sort((a, b) => parsePrice(b.price) - parsePrice(a.price))
+    .slice(0, 3);
 
   const handleMarkerClick = useCallback((id: string) => {
     setActiveId(id);
@@ -79,7 +87,7 @@ export default function FeaturedProperties({ properties: propertiesData }: { pro
           style={{ background: "#EDE8E2" }}
         >
           <PropertyMapClient
-            properties={propertiesData}
+            properties={allProperties}
             activeId={activeId}
             onMarkerClick={handleMarkerClick}
           />
@@ -91,9 +99,9 @@ export default function FeaturedProperties({ properties: propertiesData }: { pro
           </div>
         </motion.div>
 
-        {/* ── Cards ── */}
+        {/* ── Cards (top 3 by price) ── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {propertiesData.map((property, i) => {
+          {featured.map((property, i) => {
             const isActive = activeId === property.id;
             return (
               <motion.div
@@ -171,10 +179,10 @@ export default function FeaturedProperties({ properties: propertiesData }: { pro
           className="text-center mt-14"
         >
           <a
-            href="#"
+            href="/properties"
             className="inline-block font-[family-name:var(--font-body)] text-[11px] tracking-[0.2em] uppercase font-medium px-10 py-4 border border-[#2C2825] text-[#2C2825] hover:bg-[#2C2825] hover:text-[#FFFCF8] transition-all duration-300"
           >
-            View All Properties
+            View All {allProperties.length} Properties
           </a>
         </motion.div>
 
