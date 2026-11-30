@@ -57,19 +57,23 @@
   {
     "id": "x9u8vlo",
     "price": "$1,050,000",
-    "location": "Bayview, San Francisco ",
+    "location": "Bayview, San Francisco",
     "status": "sold",
     "statusLabel": "Sold",
     "image": "/images/82-Wabash.jpg",
-    "imageAlt": ""
+    "imageAlt": "Sold home in Bayview, San Francisco for $1,050,000",
+    "lat": 37.7305,
+    "lng": -122.3927
   },
   {
     "id": "zlg2503",
     "price": "$3,300,000",
-    "location": "Central Parkside, San Francisco ",
+    "location": "Central Parkside, San Francisco",
     "status": "sold",
     "statusLabel": "Sold",
     "image": "/images/20th.jpg",
-    "imageAlt": ""
+    "imageAlt": "Sold home in Central Parkside, San Francisco for $3,300,000",
+    "lat": 37.7439,
+    "lng": -122.4663
   }
 ]

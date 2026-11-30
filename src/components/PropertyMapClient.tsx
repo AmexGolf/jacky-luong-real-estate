@@ -94,6 +94,7 @@ export default function PropertyMapClient({ properties, activeId, onMarkerClick 
       };
 
       properties.forEach((p) => {
+        if (!p.lat || !p.lng) return;
         const marker = L.marker([p.lat, p.lng], {
           icon: L.divIcon({
             className: "",
