@@ -21,7 +21,7 @@ const outfit = Outfit({
 });
 
 /* ─── SEO: Comprehensive Metadata ─────────────────────────────── */
-const siteUrl = "https://jackyluongrealestate.com";
+const siteUrl = "https://www.luongre.com";
 
 export const metadata: Metadata = {
   title: "Jacky Luong | San Francisco Bay Area Luxury Real Estate Agent",

@@ -5,10 +5,10 @@ export default function JsonLd() {
     name: "Jacky Luong",
     description:
       "Personalized guidance for discerning buyers and sellers across the San Francisco Bay Area's most coveted neighborhoods.",
-    url: "https://jackyluongrealestate.com",
+    url: "https://www.luongre.com",
     telephone: "+1-415-572-1220",
     email: "jacky@kineticrealestate.com",
-    image: "https://jackyluongrealestate.com/images/jacky-headshot.jpg",
+    image: "https://www.luongre.com/images/jacky-headshot.jpg",
     priceRange: "$$$",
     areaServed: [
       {
@@ -78,14 +78,14 @@ export default function JsonLd() {
   const localBusiness = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://jackyluongrealestate.com/#business",
+    "@id": "https://www.luongre.com/#business",
     name: "Jacky Luong — Real Estate",
     description:
       "Luxury real estate services across the San Francisco Bay Area. Personalized guidance for discerning buyers and sellers.",
-    url: "https://jackyluongrealestate.com",
+    url: "https://www.luongre.com",
     telephone: "+1-415-572-1220",
     email: "jacky@kineticrealestate.com",
-    image: "https://jackyluongrealestate.com/images/og-image.jpg",
+    image: "https://www.luongre.com/images/og-image.jpg",
     priceRange: "$$$",
     address: {
       "@type": "PostalAddress",
@@ -125,7 +125,7 @@ export default function JsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Jacky Luong Real Estate",
-    url: "https://jackyluongrealestate.com",
+    url: "https://www.luongre.com",
     description:
       "Discover luxury homes in San Francisco, Hillsborough, Atherton, Palo Alto and the Bay Area with Jacky Luong.",
     publisher: {
