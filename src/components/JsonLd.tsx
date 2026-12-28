@@ -8,7 +8,7 @@ export default function JsonLd() {
     url: "https://www.luongre.com",
     telephone: "+1-415-572-1220",
     email: "jacky@kineticrealestate.com",
-    image: "https://www.luongre.com/images/jacky-headshot.jpg",
+    image: "https://www.luongre.com/images/Headshot.png",
     priceRange: "$$$",
     areaServed: [
       {
